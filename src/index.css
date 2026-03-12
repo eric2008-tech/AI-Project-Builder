@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+/* ========= THEME CSS VARIABLES ========= */
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: rgba(30, 41, 59, 0.5);
+  --bg-card-hover: rgba(51, 65, 85, 0.4);
+  --bg-input: rgba(30, 41, 59, 0.8);
+  --bg-code: rgba(15, 23, 42, 0.8);
+  --bg-inner: rgba(15, 23, 42, 0.4);
+  --border-primary: rgba(51, 65, 85, 0.6);
+  --border-secondary: rgba(51, 65, 85, 0.4);
+  --border-subtle: rgba(51, 65, 85, 0.3);
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --dot-color: rgba(148, 163, 184, 0.08);
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #334155;
+  --scrollbar-thumb-hover: #475569;
+  --glow-blue: rgba(59, 130, 246, 0.1);
+  --glow-purple: rgba(139, 92, 246, 0.08);
+  --glow-cyan: rgba(6, 182, 212, 0.08);
+  --shadow-card: rgba(0, 0, 0, 0.2);
+  --score-track: #1e293b;
+}
+
+html.light {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #e2e8f0;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(241, 245, 249, 0.8);
+  --bg-input: rgba(255, 255, 255, 0.9);
+  --bg-code: rgba(241, 245, 249, 0.9);
+  --bg-inner: rgba(241, 245, 249, 0.6);
+  --border-primary: rgba(203, 213, 225, 0.8);
+  --border-secondary: rgba(203, 213, 225, 0.6);
+  --border-subtle: rgba(203, 213, 225, 0.4);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+  --dot-color: rgba(100, 116, 139, 0.08);
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+  --glow-blue: rgba(59, 130, 246, 0.08);
+  --glow-purple: rgba(139, 92, 246, 0.06);
+  --glow-cyan: rgba(6, 182, 212, 0.06);
+  --shadow-card: rgba(0, 0, 0, 0.05);
+  --score-track: #e2e8f0;
+}
+
+/* ========= CUSTOM SCROLLBAR ========= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ========= BASE STYLES ========= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========= ANIMATIONS ========= */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-in {
+  animation: fade-in-up 0.5s ease-out;
+}
+
+.animate-in > * {
+  animation: fade-in-up 0.4s ease-out both;
+}
+
+.animate-in > *:nth-child(1) { animation-delay: 0ms; }
+.animate-in > *:nth-child(2) { animation-delay: 80ms; }
+.animate-in > *:nth-child(3) { animation-delay: 160ms; }
+.animate-in > *:nth-child(4) { animation-delay: 240ms; }
+.animate-in > *:nth-child(5) { animation-delay: 320ms; }
+.animate-in > *:nth-child(6) { animation-delay: 400ms; }
+.animate-in > *:nth-child(7) { animation-delay: 480ms; }
+.animate-in > *:nth-child(8) { animation-delay: 560ms; }
+
+/* ========= THEME CLASSES ========= */
+.theme-bg {
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+
+.theme-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-secondary);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-card-solid {
+  background-color: var(--bg-card);
+  border-color: var(--border-primary);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-input {
+  background-color: var(--bg-input);
+  border-color: var(--border-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-input::placeholder {
+  color: var(--text-dim);
+}
+
+.theme-text {
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.theme-text-dim {
+  color: var(--text-dim);
+  transition: color 0.3s ease;
+}
+
+.theme-border {
+  border-color: var(--border-primary);
+  transition: border-color 0.3s ease;
+}
+
+.theme-border-subtle {
+  border-color: var(--border-subtle);
+  transition: border-color 0.3s ease;
+}
+
+.theme-inner {
+  background-color: var(--bg-inner);
+  border-color: var(--border-subtle);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-code {
+  background-color: var(--bg-code);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-chip {
+  background-color: var(--bg-inner);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+.theme-chip:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-primary);
+  color: var(--text-primary);
+}
+
+/* ========= TOGGLE BUTTONS ========= */
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--border-primary);
+  background-color: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.toggle-btn:hover {
+  border-color: #3b82f6;
+  color: var(--text-primary);
+  background-color: var(--bg-card-hover);
+}
+
+/* Selection color */
+::selection {
+  background: #3b82f6;
+  color: white;
+}
+
+/* Pre/code blocks */
+pre {
+  tab-size: 2;
+}
+
+/* Textarea placeholder */
+textarea::placeholder {
+  line-height: 1.6;
+}
